@@ -1,0 +1,130 @@
+#hub .wrap { max-width: 1120px; width: 92%; padding: 0 0 48px; margin: auto }
+.studio-title { display:flex; align-items:center; gap:12px; margin: 21px 0 }
+.studio-title svg { width:112px; stroke:#282321; fill:white; stroke-width:3; stroke-linecap:round; stroke-linejoin:round }
+#hub h1 { font: 650 clamp(32px,4vw,52px)/1 Fredoka,sans-serif; letter-spacing:-.02em; margin:0; color:var(--text)!important }
+.studio-title .jl-function-finder { margin-left:auto; padding:0 }
+.studio-title label { display:none }
+#hub main { grid-template-columns: 1fr 1.06fr!important; align-items:start; gap:28px!important }
+#hub main>.panel {
+  min-width:0; padding:26px!important; border:2.5px solid var(--outline)!important;
+  border-radius:25px; box-shadow:4px 5px var(--outline)!important;
+  position:static; max-height:none; overflow:visible;
+}
+#hub main .studio-preview { background:#ffe391!important; color:var(--outline)!important }
+#hub .studio-preview h2 { font:620 30px/1 Fredoka,sans-serif; margin:0 0 19px; text-align:center; color:inherit!important }
+#hub .wrap :is(input:not([type=checkbox]),select,textarea) {
+  border:1.7px solid currentColor!important; border-radius:12px!important; padding:10px 12px;
+  font-size:15px; width:100%; min-width:0; min-height:44px;
+}
+#hub #payload { min-height:72px; height:76px }
+#hub .wrap input[type=color] {padding:4px}
+#hub .wrap label {font-size:14px; margin:12px 0 5px}
+#hub .buttons {display:flex; gap:12px; margin:14px 0 0}
+#hub .wrap button {
+  background:#fffdf8!important; color:var(--outline)!important; border:2px solid!important;
+  padding:10px 14px; border-radius:14px; font:560 17px/1.2 Fredoka,sans-serif;
+  box-shadow:2px 3px var(--outline); cursor:pointer;
+}
+#hub .buttons button {flex:1}
+#hub .wrap button:hover { transform:translateY(-2px) }
+#hub .wrap button:active {transform:translateY(2px);box-shadow:none}
+#hub .modes { margin:0 0 18px }
+#hub .modes button:not(.alt),#hub #generate {background:#ffda62!important}
+#hub #generate {font-size:20px; padding:13px}
+#hub #png,#hub #zipPng {background:#97e4c2!important}
+#hub details {margin-top:16px; border-top:1.5px dashed currentColor; padding-top:13px}
+summary {cursor:pointer; font:540 18px Fredoka,sans-serif}
+#hub #preview {
+  display:grid; place-items:center; background:white!important; border:2px solid;
+  border-radius:18px; min-height:0; padding:6px; overflow:hidden;
+}
+#hub #preview svg { width:min(100%,258px); height:auto }
+#hub .jl-collection {margin:20px 0 0; padding:14px 0 0; border:0; border-top:1.5px dashed; background:none; border-radius:0}
+#hub .jl-collection-header {display:flex; align-items:center; flex-wrap:wrap; gap:10px}
+#hub .jl-collection-header strong {font:540 18px Fredoka,sans-serif}
+#hub .jl-collection-actions {display:flex; gap:8px; flex-wrap:wrap}
+#hub .jl-collection-actions button {font-size:14px; padding:7px 10px}
+#hub :is(.jl-gallery,.status,.hint):empty {display:none}
+#hub .jl-print-panel {display:block!important;padding:14px;box-shadow:none}
+#hub .cols>* {min-width:0}
+@media(max-width:850px){
+  #hub main {grid-template-columns:minmax(0,1fr)!important}
+  #hub .wrap {max-width:620px}
+  .studio-title {flex-wrap:wrap;justify-content:center;gap:6px}
+  .studio-title svg {width:74px}
+  .studio-title .jl-function-finder {width:100%;max-width:none;margin:0}
+  #hub .studio-title input {max-width:none}
+  #hub main>.panel {padding:17px!important}
+  #hub .buttons button {font-size:16px;padding:10px 6px}
+}
+#hub #jlCodeMessage, #hub #stats {color:#564426!important; margin:10px 0 0}
+#hub .jl-function-finder input::placeholder {color:currentColor;opacity:.75}
+#hub .jl-print-panel h2 {color:var(--jl-ink)!important}
+#hub :is(#payload,#caption,#printWidth)::placeholder {color:#777;opacity:1}
+#hub.jl-dark :is(#payload,#caption,#printWidth)::placeholder {color:#bcc5d1}
+#hub .wrap [hidden] {display:none!important}
+#layouts {padding:0;border:0;margin:14px 0 0;min-width:0;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+#layouts legend {padding:0;font-size:14px;font-weight:bold}
+#hub #layouts label {
+  position:relative;margin:6px 0 0;padding:6px 1px;cursor:pointer;
+  border:2px solid #282321;border-radius:13px;background:white;
+  text-align:center;color:#282321!important;font:530 14px Fredoka,sans-serif;
+}
+#layouts input {position:absolute;opacity:0;inset:0;cursor:pointer;width:100%;height:100%;margin:0}
+#hub #layouts label:has(:checked) {background:#ffda62;box-shadow:2px 2px #282321}
+#layouts label:focus-within {outline:3px solid #5368d8;outline-offset:2px}
+#layouts svg {width:48px;height:auto;border-radius:4px}
+.photo-row {display:flex;gap:6px}
+#hub #choosePhoto {flex:1;font-size:15px;min-height:44px;padding:5px}
+#hub #removePhoto {padding:4px 10px}
+#hub .buttons button:disabled {opacity:.6;cursor:default;transform:none}
+#sample,.code-index {background:#fffaf0;border:1.5px solid #282321;border-radius:20px;font:550 14px Fredoka,sans-serif;padding:3px 9px;vertical-align:middle}
+.code-index {position:absolute;left:3px;top:3px;z-index:1;background:#ffda62;line-height:21px;min-width:28px;padding:2px 5px}
+#hub .jl-gallery-delete {padding:0}
+#hub .jl-gallery-open {transform:none;padding:18px 4px 5px}
+#hub #status {margin-top:10px;color:#47381a!important}
+@media(max-width:480px){
+  #layouts {gap:5px}
+  #hub #layouts label {font-size:12px}
+  #hub .design {grid-template-columns:1fr}
+}
+
+/* Editor, preview and saved codes */
+#hub .wrap {max-width:1340px;width:94%}
+#hub main {grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(234px,.6fr)!important;gap:22px!important}
+.preview-heading, #hub .jl-collection h2 {display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:0 0 18px}
+#hub .preview-heading h2,#hub .jl-collection h2 {font:620 26px Fredoka,sans-serif;color:var(--outline)!important}
+#hub .preview-heading h2 {margin:0;display:flex;align-items:center;gap:9px}
+#previewIndex,#savedCount {display:inline-grid;place-items:center;min-width:36px;height:36px;padding:0 6px;background:white;border:2px solid;border-radius:50px;font-size:19px}
+#hub #jlNewCode {background:#ffad9f!important;padding:10px 12px}
+#hub #sample {display:block;width:max-content;margin:0 auto -13px;position:relative}
+#hub #codePane:has(#singleResult.hide) .save-actions,
+#hub .studio-preview:has(#singleResult.hide) #previewIndex {display:none}
+#hub #jlSaveCode {background:#bfdeff!important}
+#hub main>.jl-collection {background:#dcd0ff!important;margin:0;color:var(--outline)!important;padding:22px 16px!important}
+#hub #jlCodeGallery {display:flex;flex-direction:column;max-height:530px;overflow:auto;scroll-snap-type:y proximity;padding:4px}
+#hub #jlCodeGallery:empty {display:none}
+#hub .jl-gallery-card {width:100%;flex:none;background:#fffdf7;border:2px solid var(--outline);padding:0;overflow:hidden}
+#hub .jl-gallery-card.active {box-shadow:0 0 0 3px #8163cd}
+#hub .jl-gallery-open {border:0!important;box-shadow:none;padding:10px 6px 9px;align-items:center;gap:4px}
+#hub .jl-gallery-preview {height:104px;background:transparent}
+#hub .jl-gallery-name {text-align:center;font-size:14px}
+#hub .jl-gallery-delete {box-shadow:none}
+#hub #jlCodeMessage {font-size:14px;color:var(--outline)!important;margin:12px 4px 2px}
+@media(max-width:1200px){
+  #hub main>.panel {padding:16px!important}
+  #hub .buttons button,#hub #jlNewCode {padding:10px 5px;font-size:15px}
+}
+@media(max-width:1040px){
+  #hub main {grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  #hub .jl-collection {grid-column:1/-1}
+  #hub #jlCodeGallery {flex-direction:row;scroll-snap-type:x proximity}
+  #hub .jl-gallery-card {width:154px}
+}
+@media(max-width:850px){
+  #hub main {grid-template-columns:minmax(0,1fr)!important}
+}
+@media(max-width:400px){
+  #hub .preview-heading h2 {font-size:20px;gap:5px}
+  #previewIndex {min-width:30px;height:30px;font-size:16px}
+}

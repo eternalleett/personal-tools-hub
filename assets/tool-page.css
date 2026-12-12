@@ -1,0 +1,106 @@
+#hub {font: 15px/1.5 var(--jl-font)}
+#hub :is(main,.page) {max-width:1240px;width:94%;margin:auto;padding:0 0 50px}
+#hub.label-designer .page {max-width:1420px}
+.tool-title {display:flex;align-items:center;gap:12px;margin:20px 0}
+.tool-title svg {width:112px;stroke:#282321;fill:white;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+#hub h1 {font:650 clamp(32px,4vw,52px)/1 Fredoka,sans-serif;letter-spacing:-.02em;margin:0;color:var(--text)!important}
+.tool-title .jl-function-finder {margin-left:auto;padding:0}
+.tool-title .jl-function-finder label {display:none}
+#hub .layout,#hub #workspace,#hub #pdfClassic {grid-template-columns:minmax(340px, .66fr) minmax(0,1fr)!important;align-items:start;gap:24px!important}
+#hub :is(#workspace,.image-toolkit .layout) {display:grid}
+#hub [hidden] {display:none!important}
+#hub.label-designer .layout {grid-template-columns:minmax(290px,1fr) minmax(0,1.75fr) minmax(260px,.92fr)!important}
+#hub :is(.panel,.card) {
+  min-width:0;padding:22px!important;border:2.5px solid var(--outline)!important;
+  border-radius:24px;box-shadow:4px 5px var(--outline)!important;
+  position:static;max-height:none;overflow:visible;margin:0;
+}
+#hub:not(.jl-dark) :is(.panel,.card) {color:var(--outline)!important}
+#hub:not(.jl-dark) .jl-canvas {background:var(--tint)!important}
+#hub.jl-dark .jl-canvas {background:color-mix(in srgb,var(--tint) 13%,var(--jl-surface))!important}
+#hub h2,#hub h3 {color:inherit!important;letter-spacing:0;font:610 26px/1.2 Fredoka,sans-serif;margin:0 0 14px}
+#hub h3 {font-size:20px;margin:18px 0 10px}
+#hub :is(.summary,.note,.hint,small) {font-size:14px;line-height:1.5;color:inherit!important}
+#hub :is(main,.page) :is(input:not([type=checkbox],[type=radio],[type=range],[type=file]),select,textarea) {
+  border:1.6px solid currentColor!important;border-radius:11px!important;padding:9px 10px;
+  font-size:15px;min-width:0;max-width:100%;min-height:40px;box-sizing:border-box;
+}
+#hub label {font-weight:600;font-size:14px}
+#hub input {accent-color:#443954}
+#hub input[type=file] {max-width:100%;font-size:14px}
+#hub :is(main,.page) button,#hub .jl-upload-button,#hub input::file-selector-button {
+  background:#fffdf8!important;color:var(--outline)!important;border:2px solid!important;
+  padding:9px 13px;border-radius:13px;font:560 16px/1.2 Fredoka,sans-serif;
+  box-shadow:2px 3px var(--outline);cursor:pointer;
+}
+#hub input::file-selector-button {margin:0 10px 5px 0;background:var(--tint)!important}
+#hub :is(main,.page) button:hover:not(:disabled) {transform:translateY(-2px)}
+#hub button:disabled {cursor:default;opacity:.6}
+#hub :is(main,.page) :is(#convert,#export,#wsStart,#addText,#generate,.jl-tab-active,[aria-pressed=true],#addRow,.jl-upload-button,.itemList button.active) {background:var(--tint)!important}
+#hub :is(main,.page) :is(#wsDownload,#download,#downloadOne,#exportCSV,#png,#exportZip) {background:#aee5ce!important}
+#hub :is(.jl-pdf-tabs,.jl-view-tabs) {margin:0 0 22px;gap:12px}
+#hub .mapping,#hub.image-toolkit .options {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#hub :is(.row,.bar,.actions) {gap:10px;flex-wrap:wrap}
+#hub :is(.row,.bar,.actions,.pair,.options,.mapping)>* {min-width:0}
+#hub .drop {background:#e5f3ff!important;color:var(--outline)!important;border:2px dashed var(--outline)!important;border-radius:18px}
+#hub #workspace .row {display:flex;margin:12px 0}
+#hub #workspace .row label {flex:1 1 40%}
+#hub #wsPreview,#hub #stage,#hub .scroll {background:white!important;color:var(--outline)!important;border:2px solid var(--outline);border-radius:16px;overflow:auto}
+#hub .jl-canvas canvas {max-width:100%}
+#hub.image-toolkit .options {grid-template-columns:1fr;gap:10px;margin:15px 0}
+#hub.image-toolkit details {margin-top:20px}
+#hub summary {cursor:pointer;font-weight:600}
+#hub .jl-upload-button {display:block;text-align:center}
+#hub #results>p:only-child,#hub .queue:empty {padding:36px 12px;text-align:center;background:#ffffffaa;border-radius:14px;color:#282321!important}
+@media(max-width:1100px){
+  #hub.label-designer .layout {grid-template-columns:320px minmax(0,1fr)!important}
+  #hub .inspector {grid-column:1/-1}
+}
+@media(max-width:830px){
+  #hub .layout,#hub #workspace,#hub #pdfClassic,#hub.label-designer .layout {grid-template-columns:minmax(0,1fr)!important}
+  #hub :is(.panel,.card) {padding:16px!important}
+  .tool-title {flex-wrap:wrap;justify-content:center;gap:6px}
+  .tool-title svg {width:72px}
+  .tool-title .jl-function-finder {width:100%;max-width:none;margin:0}
+  #hub .tool-title input {max-width:none;width:100%}
+}
+#hub.image-toolkit main {display:block!important}
+#hub #fileInput {width:1px!important;height:1px!important}
+#hub .jl-canvas {min-width:0}
+#hub.csv-vcard .layout {grid-template-columns:minmax(350px,.5fr) minmax(0,1fr)!important}
+#hub .tool-title input {width:255px}
+#hub .jl-canvas .preview {max-height:480px}
+#hub .jl-canvas .pic {border-radius:12px;overflow:hidden}
+@media(max-width:830px){
+  #hub.csv-vcard .layout {grid-template-columns:minmax(0,1fr)!important}
+  #hub .layout>.jl-canvas,#hub #workspace>.jl-canvas,#hub #pdfClassic>.jl-canvas {grid-column:1!important;grid-row:auto!important}
+  #hub .tool-title input {width:100%}
+}
+#hub .thumb-grid button {padding:4px 10px;min-height:32px;margin:4px 5px 4px 0}
+#hub .thumb-grid>div {background:var(--jl-surface);color:var(--jl-ink);border:1.5px solid var(--outline);border-radius:13px}
+#hub .thumb-grid {gap:12px}
+#hub.image-toolkit .options {grid-template-columns:repeat(2,minmax(0,1fr))}
+#hub.image-toolkit .options label:is(:first-child,:last-child) {grid-column:1/-1}
+#hub.image-toolkit .options :is(select,input[type=number]) {display:block;width:100%;margin-top:6px}
+#hub.image-toolkit .bar {display:flex}
+#hub.image-toolkit .options input[type=range] {width:55%;vertical-align:middle}
+#hub.image-toolkit .pair {border:none;padding:0;gap:15px}
+#hub.image-toolkit .pic {background:var(--jl-surface);border:2px solid var(--outline);margin:8px 0}
+#hub.image-toolkit .meta {color:inherit}
+#hub.label-designer details {border-top:1px dashed;margin-top:18px;padding-top:12px}
+#hub.label-designer summary {font:540 19px Fredoka,sans-serif;margin-bottom:10px}
+#hub .jl-canvas-heading {gap:10px;flex-wrap:wrap}
+#hub .jl-canvas-heading h2 {margin:0}
+#hub #stage {background:#fffaf0!important}
+#hub #preview[readonly] {background:var(--jl-surface);color:var(--jl-ink)}
+#hub #dropzone:focus-within,#hub .jl-upload-button:has(+input:focus-visible) {outline:3px solid #4553b9;outline-offset:3px}
+@media print {
+  #hub .tool-title,#hub .jl-bar,#hub .jl-view-tabs {display:none!important}
+  #hub.label-designer .layout {display:block!important}
+  #hub.label-designer :is(.jl-canvas,#stage) {background:white!important;border:0!important;padding:0!important;box-shadow:none!important}
+}
+#hub.csv-vcard .scroll,#hub.csv-vcard .scroll :is(table,tbody,tr,td) {
+  background:var(--jl-surface)!important;color:var(--jl-ink)!important;
+}
+#hub.csv-vcard .scroll .editable-cell:focus {outline:2px solid var(--jl-accent);outline-offset:-2px}
+#hub .tool-title input::placeholder {color:currentColor;opacity:.78}

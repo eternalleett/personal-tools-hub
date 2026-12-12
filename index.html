@@ -3,62 +3,49 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#14213b">
+  <meta name="theme-color" content="#fffaef">
   <title>JL Toolkit — Browser utilities</title>
   <meta name="description" content="JL Toolkit: private browser-based PDF, image, barcode, label and contact utilities.">
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <script src="./assets/theme-init.js"></script><link rel="stylesheet" href="./assets/jl-shell.css">
-  <style>
-  /* Homepage: editorial overview with right-hand quick-launch panel. */
-  .jl-home{max-width:1440px;margin:0 auto;padding:clamp(18px,4vw,52px);display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:clamp(18px,3vw,44px);align-items:start}
-  .jl-home h1{font-size:clamp(36px,5vw,66px);letter-spacing:-.055em;line-height:1.08;margin:4px 0 20px}
-  .jl-home p{line-height:1.75;color:var(--jl-ink);opacity:.86}
-  .jl-kicker{font-size:12px;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:var(--jl-link)}
-  .jl-intro{max-width:770px;padding:35px 0}
-  .jl-intro>p{font-size:clamp(16px,2vw,20px);max-width:680px}
-  .jl-guide{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:35px 0}
-  .jl-feature{padding:19px;border-radius:15px;background:var(--jl-surface);border:1px solid var(--jl-line)}
-  .jl-feature strong{display:block;margin-bottom:4px;font-size:16px}
-  .jl-feature p{font-size:13px;margin:0}
-  .jl-launcher{position:sticky;top:20px;background:var(--jl-surface);border:1px solid var(--jl-line);border-radius:18px;padding:20px;box-shadow:0 12px 42px #05132c10}
-  .jl-launcher h2{font-size:20px;margin:0 0 4px}
-  .jl-launcher>p{font-size:13px;margin:0 0 15px}
-  .jl-tool-link{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:14px 9px;border-radius:10px;text-decoration:none!important;color:var(--jl-ink)!important;border-bottom:1px solid var(--jl-line);font-weight:650}
-  .jl-tool-link:hover{background:var(--jl-main)}
-  .jl-tool-link span{font-size:12px;color:var(--jl-link)}
-  .jl-small{font-size:13px}
-  @media(max-width:900px){.jl-home{grid-template-columns:1fr}.jl-intro{padding:4px 0}.jl-launcher{position:static;grid-row:2}.jl-guide{grid-template-columns:1fr 1fr}}
-  @media(max-width:520px){.jl-guide{grid-template-columns:1fr}.jl-home{padding:16px}}
-  </style>
+  <link rel="stylesheet" href="./assets/home.css">
 </head>
-<body>
-  <!-- Navigation, search, dark mode and theme controls are mounted by jl-shell.js. -->
-  <header><a href="./">JL Toolkit</a></header>
-  <main class="jl-home">
-    <article class="jl-intro">
-      <div class="jl-kicker">JL Toolkit • Browser utilities</div>
-      <h1>Everyday file and data tools. One place.</h1>
-      <p>Prepare documents, convert images, generate labels and QR codes, or organize contacts directly from your browser. JL Toolkit is designed for laptop and mobile workflows, with consistent navigation and focused workspaces.</p>
-      <section class="jl-guide" aria-label="Product highlights">
-        <div class="jl-feature"><strong>Flexible documents</strong><p>Merge, reorder, rotate and annotate PDF pages using a visual workspace.</p></div>
-        <div class="jl-feature"><strong>Fast data workflows</strong><p>Convert images, generate codes in bulk, and edit CSV contacts before exporting vCards.</p></div>
-        <div class="jl-feature"><strong>Reusable designs</strong><p>Build label layouts with draggable elements, editable templates and DPI previews.</p></div>
-      </section>
-      <h2>How it works</h2>
-      <p>Select a tool from Quick Launch, import your files, preview the results, and export the finished output. Most processing is performed locally in your browser. Some features use external JavaScript libraries and need network access when first loaded.</p>
-      <h2>Built to expand</h2>
-      <p>Each utility has its own module and an independent web address, while sharing the JL Toolkit navigation and visual theme. New functions can be added without disrupting the existing tools.</p>
-    </article>
-    <aside class="jl-launcher" aria-label="Toolkit quick launch">
-      <h2>Quick Launch</h2><p>Open a tool directly, or use the search in the top bar.</p>
-      <a class="jl-tool-link" href="./tools/qr-barcode/">QR & Barcode Generator <span>Open ↗</span></a>
-      <a class="jl-tool-link" href="./tools/file-to-markdown/">File to Markdown <span>Open ↗</span></a>
-      <a class="jl-tool-link" href="./tools/pdf-toolkit/">PDF Toolkit <span>Open ↗</span></a>
-      <a class="jl-tool-link" href="./tools/image-toolkit/">Image Toolkit <span>Open ↗</span></a>
-      <a class="jl-tool-link" href="./tools/label-designer/">Label Designer <span>Open ↗</span></a>
-      <a class="jl-tool-link" href="./tools/csv-vcard/">CSV to vCard <span>Open ↗</span></a>
-      <p class="jl-small">New tools will appear here as the hub expands.</p>
-    </aside>
+<body id="hub">
+  <main>
+    <h1>Pick a <span>tool!</span></h1>
+    <nav aria-label="All tools">
+      <a href="./tools/qr-barcode/" style="--paper:#ffe28c">
+        <svg aria-hidden="true" viewBox="0 0 200 145"><use href="./assets/friends.svg#qr"/></svg>
+        <strong>QR & Barcode</strong>
+        <span>Create QR codes and barcodes.</span>
+      </a>
+      <a href="./tools/pdf-toolkit/" style="--paper:#ffb7ad">
+        <svg aria-hidden="true" viewBox="0 0 200 145"><use href="./assets/friends.svg#pdf"/></svg>
+        <strong>PDF Toolkit</strong>
+        <span>Merge, split and reorder pages.</span>
+      </a>
+      <a href="./tools/image-toolkit/" style="--paper:#aee5ce">
+        <svg aria-hidden="true" viewBox="0 0 200 145"><use href="./assets/friends.svg#photo"/></svg>
+        <strong>Image Toolkit</strong>
+        <span>Resize, compress and convert images.</span>
+      </a>
+      <a href="./tools/file-to-markdown/" style="--paper:#bddfff">
+        <svg aria-hidden="true" viewBox="0 0 200 145"><use href="./assets/friends.svg#md"/></svg>
+        <strong>File to Markdown</strong>
+        <span>Turn documents into Markdown.</span>
+      </a>
+      <a href="./tools/label-designer/" style="--paper:#ffd0a1">
+        <svg aria-hidden="true" viewBox="0 0 200 145"><use href="./assets/friends.svg#label"/></svg>
+        <strong>Label Designer</strong>
+        <span>Design and print custom labels.</span>
+      </a>
+      <a href="./tools/csv-vcard/" style="--paper:#d8c5ff">
+        <svg aria-hidden="true" viewBox="0 0 200 145"><use href="./assets/friends.svg#contact"/></svg>
+        <strong>CSV to vCard</strong>
+        <span>Turn spreadsheet rows into contacts.</span>
+      </a>
+    </nav>
+    <footer>Files stay on your device. Some tools need internet access to load.</footer>
   </main>
   <script src="./assets/jl-shell.js"></script>
 </body>

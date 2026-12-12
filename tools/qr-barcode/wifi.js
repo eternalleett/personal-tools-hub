@@ -34,8 +34,7 @@
     $('type').value = 'qr';
     if (next === 'wifi') {
       $('ecc').value = 'H';
-      if (!$('caption').value || $('caption').value === 'Sample code')
-        $('caption').value = 'Wi-Fi: ' + ($('wifiSsid').value || 'network');
+
     }
     render();
   }

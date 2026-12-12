@@ -26,6 +26,12 @@ window.JLPrintSheet = (() => {
     } finally {URL.revokeObjectURL(url)}
   }
   async function generate() {
+    const widthField=$('printWidth');
+    const requested=Number(widthField?.value || 0);
+    if(widthField) {
+      $('jlSheets').replaceChildren();
+      if(!widthField.validity.valid) throw Error('Enter a width of at least 1 mm, or leave blank for auto-fit.');
+    }
     const items=getItems();if(!items.length)throw Error('Add a code or label first');
     const o=config(),dpi=300,pxPerMm=dpi/25.4;
     const widthPx=Math.round(o.width*pxPerMm),heightPx=Math.round(o.height*pxPerMm);
@@ -37,7 +43,9 @@ window.JLPrintSheet = (() => {
       const ctx=canvas.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,widthPx,heightPx);
       for(let i=0;i<o.cols*o.rows&&offset+i<items.length;i++){
         const item=items[offset+i],src=await raster(item.svg);
-        const c=i%o.cols,r=Math.floor(i/o.cols),scale=Math.min(cellW*pxPerMm/src.width,cellH*pxPerMm/src.height)*.92;
+        const c=i%o.cols,r=Math.floor(i/o.cols),maxWidth=Math.min(cellW,cellH*src.width/src.height);
+        if(requested>maxWidth+1e-6) throw Error('Code '+(offset+i+1)+' fits up to '+(Math.floor(maxWidth*10)/10)+' mm. Reduce the width or use fewer rows or columns.');
+        const scale=(requested || maxWidth*.92)*pxPerMm/src.width;
         const x=(o.margin+c*cellW)*pxPerMm+(cellW*pxPerMm-src.width*scale)/2;
         const y=(o.margin+r*cellH)*pxPerMm+(cellH*pxPerMm-src.height*scale)/2;
         ctx.drawImage(src,x,y,src.width*scale,src.height*scale);
@@ -79,6 +87,7 @@ window.JLPrintSheet = (() => {
     };
     $('jlPaper').onchange=()=>{$('jlCustomPaper').hidden=$('jlPaper').value!=='custom';refreshVisible()};
     for(const id of ['jlCols','jlRows','jlMargin','jlPaperW','jlPaperH'])$(id).addEventListener('input',refreshVisible);
+    $('printWidth')?.addEventListener('input',refreshVisible);
     document.addEventListener('jl:sheet-open',refreshVisible);
     document.addEventListener('jl:label-changed',refreshVisible);
   }

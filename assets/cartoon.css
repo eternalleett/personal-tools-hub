@@ -1,0 +1,54 @@
+@font-face {
+  font-family: Fredoka;
+  src: url(fredoka.woff2) format('woff2');
+  font-weight: 300 700;
+  font-display: swap;
+}
+#hub {
+  --outline: #282321;
+  --text: var(--outline);
+  --paper: #fffaf0;
+  margin: 0;
+  color: var(--text) !important;
+  background: radial-gradient(#82653b24 1px,transparent 1.3px) 0 0/22px 22px var(--paper) !important;
+}
+#hub.jl-dark { --paper: var(--jl-main); --text: #fffaf0 }
+#hub .jl-bar {
+  background: var(--paper) !important;
+  border-bottom: 2px solid var(--text);
+  padding: 15px max(5%, (100% - 1120px)/2) !important;
+  box-shadow: none !important;
+}
+#hub .jl-brand {
+  justify-self: start !important;
+  font: 650 28px Fredoka,sans-serif !important;
+  color: var(--text) !important;
+}
+#hub .jl-bar button, #hub .jl-toolbar-search {
+  color: var(--outline) !important;
+  background: white !important;
+  border: 2px solid var(--outline) !important;
+  border-radius: 24px !important;
+  height: 42px;
+  box-sizing: border-box;
+}
+#hub .jl-toolbar-search { padding: 0 18px }
+#hub .jl-toolbar-search::placeholder { color: #605c55 }
+#hub .jl-bar button { width: 42px; padding: 0; font-size: 21px }
+#hub .jl-bar button:hover, #hub .jl-bar>button { background: #ffda62 !important }
+#hub .jl-bar-actions button { font-size: 0 }
+.jl-bar-actions button::before {
+  content: "";
+  display: block;
+  margin: auto;
+  width: 21px;
+  height: 21px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M21 14A10 10 0 0 1 10 3a9 9 0 1 0 11 11Z' fill='%23282321'/%3E%3C/svg%3E");
+}
+.jl-bar-actions button:last-child::before {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' stroke='%23282321' stroke-width='2.4' stroke-linecap='round' fill='white'%3E%3Cpath d='M3 7h18M3 17h18'/%3E%3Ccircle cx='9' cy='7' r='3'/%3E%3Ccircle cx='16' cy='17' r='3'/%3E%3C/svg%3E");
+}
+@media (max-width:600px) {
+  #hub .jl-brand { font-size: 22px !important }
+  #hub .jl-bar button { width: 36px; height: 36px }
+}

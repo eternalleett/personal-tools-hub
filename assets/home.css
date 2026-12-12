@@ -1,0 +1,72 @@
+@import url("./cartoon.css");
+main { width: min(1080px,90%); margin: auto; text-align: center }
+#hub h1 {
+  color: inherit !important;
+  font: 680 clamp(44px,6vw,74px)/1.1 Fredoka,sans-serif;
+  letter-spacing: -.025em;
+  margin: clamp(28px,5vh,60px) 0 42px;
+}
+h1 span { position: relative }
+h1 span::after {
+  content: "";
+  position: absolute;
+  inset: 92% -3% auto;
+  height: .12em;
+  border-radius: 70% 40%;
+  background: #ffbb32;
+  transform: rotate(-4deg);
+}
+main nav { display: grid; grid-template-columns: repeat(3,1fr); gap: 26px }
+#hub main nav a {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: var(--paper);
+  color: var(--outline) !important;
+  border: 2.5px solid;
+  border-radius: 26px;
+  box-shadow: 4px 5px var(--outline);
+  padding: 18px 12px 26px;
+  text-decoration: none;
+  font: 500 15px/1.4 var(--jl-font);
+}
+main nav a::after {
+  content: "";
+  height: 32px;
+  position: absolute;
+  right: 15px;
+  top: 15px;
+  width: 32px;
+  border-radius: 50%;
+  border: 2px solid;
+  background: #fffdf7 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 19 19 5M6 5h13v13' fill='none' stroke='%23282321' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/19px no-repeat;
+  font: bold 21px/32px Arial,sans-serif;
+}
+main svg {
+  width: min(64%,184px);
+  stroke: var(--outline);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: white;
+}
+main strong { font: 620 clamp(23px,2.2vw,30px)/1.2 Fredoka,sans-serif; margin: 8px 0 5px }
+footer { padding: 32px 0; font: 14px/1.6 var(--jl-font) }
+main a:focus-visible { outline: 4px solid #4756de; outline-offset: 6px }
+@media (prefers-reduced-motion:no-preference) {
+  main a, main svg { transition: transform .2s ease }
+  main a:hover { transform: translateY(-4px) }
+  main a:hover svg { transform: rotate(-6deg) scale(1.06) }
+}
+@media (max-width:900px) {
+  main nav { grid-template-columns: repeat(2,1fr); gap: 18px }
+}
+@media (max-width:600px) {
+  #hub h1 { margin: 25px 0 30px }
+  main nav { gap: 16px 12px }
+  #hub main nav a { padding: 10px 6px 15px; font-size: 13px; border-radius: 18px; box-shadow: 3px 3px }
+  main svg { width: 80% }
+  main strong { font-size: 18px }
+  main nav a::after { display: none }
+}
