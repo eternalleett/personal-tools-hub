@@ -196,3 +196,6 @@ body.jl-tool-page .jl-view-tabs button:not(.jl-tab-active){background:var(--jl-s
 
 body.jl-tool-page .itemList button{background:var(--jl-surface)!important;color:var(--jl-ink)!important}
 body.jl-tool-page .itemList button.active{outline:2px solid var(--jl-accent);outline-offset:-2px}
+
+#hub .jl-bar-actions select {width:68px;min-width:0;min-height:36px;border:2px solid #282321;border-radius:22px;padding:4px;background:white!important;color:#282321!important;font:bold 14px system-ui}
+@media(max-width:400px){#hub .jl-bar .jl-brand{font-size:17px!important}#hub .jl-bar-actions{gap:3px}#hub .jl-bar-actions select{width:58px}}

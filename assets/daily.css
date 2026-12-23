@@ -1,0 +1,55 @@
+.layout {
+  display: grid;
+}
+.panel {
+  overflow-wrap: anywhere;
+}
+.panel label {
+  display: block;
+  margin: 12px 0;
+}
+.panel input:not([type="checkbox"]),
+.panel select {
+  width: 100%;
+  display: block;
+  margin-top: 4px;
+  font: inherit;
+}
+.panel button {
+  margin: 4px 4px 6px 0;
+}
+.panel article,
+.panel fieldset {
+  border: 0;
+  border-top: 1px solid currentColor;
+  padding: 14px 0;
+  margin: 14px 0;
+  min-width: 0;
+}
+.panel p {
+  white-space: pre-line;
+}
+.panel .member {
+  display: inline-flex;
+  align-items: center;
+  margin: 4px 12px 4px 0;
+  gap: 5px;
+}
+.panel strong {
+  font-size: 1.15em;
+}
+#next {
+  margin-bottom: 26px;
+}
+#result {
+  font-variant-numeric: tabular-nums;
+  line-height: 1.85;
+}
+@media (max-width: 830px) {
+  .layout .has-trips {
+    order: -1;
+  }
+}
+#trips article p:last-of-type {
+  font-weight: 650;
+}

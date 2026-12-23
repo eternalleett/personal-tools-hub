@@ -10,7 +10,9 @@ JL Toolkit is a **static browser application**, deployed from GitHub Pages. It c
 ├── favicon.svg                   Shared brand icon
 ├── assets/
 │   ├── jl-shell.css              Shared design tokens, navigation and responsive CSS
-│   └── jl-shell.js               Search registry, menu and persisted color settings
+│   ├── jl-shell.js               Search registry, menu and persisted color settings
+│   ├── i18n.js                   Shared EN / 繁中 labels and language events
+│   └── daily.css                 Hong Kong tool controls
 ├── templates/                    Downloadable CSV templates
 └── tools/
     ├── qr-barcode/
@@ -18,6 +20,10 @@ JL Toolkit is a **static browser application**, deployed from GitHub Pages. It c
     ├── image-toolkit/
     ├── label-designer/
     │   └── presets/              Versioned editable label configurations
+    ├── file-to-markdown/
+    ├── transit/                   Catalogue, live ETA adapters and local trips
+    ├── holidays/                  Bundled 1823 dates, planning and ICS
+    ├── split/                     Integer accounting and exact settlement
     └── csv-vcard/
 ```
 
@@ -40,7 +46,7 @@ At desktop widths, tools put form controls to the left of the preview/workspace.
 
 ## Privacy, compatibility and limits
 
-- This is frontend-only hosting: there is **no backend API** or server-side persistence.
+- GitHub Pages serves static files. Transit calls public external APIs directly. Favorites and language preferences stay in the browser.
 - Some third-party libraries are loaded from CDNs and require network access.
 - Large PDFs, images, or contact lists may be constrained by device memory.
 - Word/Excel/PowerPoint conversion is simplified, not Office-equivalent.

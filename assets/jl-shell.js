@@ -17,6 +17,9 @@
 
   // Search keywords include alternate terminology used in everyday workflows.
   const tools = [
+    { name: 'Split Bill', path: 'tools/split/', keywords: 'aa money group expenses whatsapp hkd 分帳 夾錢 AA 夾錢' },
+    { name: 'HK Holidays', path: 'tools/holidays/', keywords: 'leave calendar ics workday 請假 勞工假 工作日 香港假期' },
+    { name: 'Transit ETA', path: 'tools/transit/', keywords: 'bus train light rail mtr kmb gmb commute 巴士 港鐵 小巴 輕鐵 交通到站時間' },
     { name: 'File to Markdown', path: 'tools/file-to-markdown/', keywords: 'markdown md ai pdf word docx xlsx excel csv html image OCR batch bulk zip text files' },
     { name: 'QR & Barcode Generator', path: 'tools/qr-barcode/', keywords: 'qr barcode link url code128 batch wifi wi-fi network join 無線網絡 條碼 二維碼' },
     { name: 'PDF Toolkit', path: 'tools/pdf-toolkit/', keywords: 'pdf merge split reorder watermark word excel ppt markdown 合併 浮水印' },
@@ -94,7 +97,7 @@
   const actions = node('div', { className: 'jl-bar-actions' });
   const themeButton = node('button', { type: 'button', ariaLabel: 'Toggle dark mode' }, '◐');
   const customizeButton = node('button', { type: 'button', ariaLabel: 'Customize theme colors' }, '⚙');
-  actions.append(themeButton, customizeButton);
+  actions.append(JL.language, themeButton, customizeButton);
   bar.append(menuButton, brand, center, actions);
   document.body.prepend(bar);
 
@@ -111,7 +114,7 @@
   function matchedTools(query = '') {
     const words = query.toLocaleLowerCase().trim().split(/\s+/).filter(Boolean);
     return tools.filter(tool => words.every(word =>
-      (tool.name + ' ' + tool.keywords).toLocaleLowerCase().includes(word)));
+      (tool.name + ' ' + JL.translate(tool.name) + ' ' + tool.keywords).toLocaleLowerCase().includes(word)));
   }
   function renderSearch(query = '') {
     navLinks.replaceChildren();
