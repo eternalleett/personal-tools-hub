@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>HK Holidays | JL Toolkit</title>
+    <link rel="icon" href="../../favicon.svg" />
+    <script src="../../assets/theme-init.js"></script>
+    <link rel="stylesheet" href="../../assets/jl-shell.css" />
+    <link rel="stylesheet" href="../../assets/cartoon.css" />
+    <link rel="stylesheet" href="../../assets/tool-page.css" />
+    <link rel="stylesheet" href="../../assets/daily.css" />
+  </head>
+  <body id="hub" class="jl-tool-page" style="--tint: #aee5ce">
+    <main>
+      <div class="tool-title">
+        <svg aria-hidden="true" viewBox="0 0 200 145">
+          <use href="../../assets/friends.svg#holidays" />
+        </svg>
+        <h1>HK Holidays</h1>
+      </div>
+      <div class="layout jl-two-column">
+        <section class="panel jl-controls">
+          <h2>Plan your leave</h2>
+          <label>Year<select id="year"></select></label
+          ><label
+            >Holiday type<select id="type">
+              <option value="public">General holidays</option>
+              <option value="stat">Statutory holidays</option>
+            </select></label
+          ><small id="stat" hidden
+            >Statutory mode assumes Sunday rest and Christmas Day instead of
+            winter solstice. Check substitute days with your employer.</small
+          ><label
+            >Leave budget (days)<input
+              id="budget"
+              type="number"
+              min="0"
+              max="30"
+              value="2"
+              required /></label
+          ><button id="export">Export holidays (.ics)</button>
+          <h3>Working days</h3>
+          <small>Hong Kong time · Monday to Friday · Both dates included</small
+          ><label>Start<input id="start" type="date" /></label
+          ><label>End<input id="end" type="date" /></label>
+          <p id="count"></p>
+          <label
+            >Workdays from today<input
+              type="number"
+              id="offset"
+              min="0"
+              max="1000"
+              value="10"
+              required
+          /></label>
+          <p id="future"></p>
+        </section>
+        <section class="panel jl-canvas">
+          <div id="next"></div>
+          <h2>Longest breaks</h2>
+          <label id="upcoming"
+            ><input id="remaining" type="checkbox" checked /> From today
+            only</label
+          >
+          <div id="plans"></div>
+          <h3>Holiday calendar</h3>
+          <div id="list"></div>
+        </section>
+      </div>
+    </main>
+    <script src="../../assets/i18n.js"></script>
+    <script src="../../assets/jl-shell.js"></script>
+    <script type="module" src="./app.js"></script>
+    <script defer src="../../assets/tool-function-search.js"></script>
+  </body>
+</html>

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Transit ETA | JL Toolkit</title>
+    <link rel="icon" href="../../favicon.svg" />
+    <script src="../../assets/theme-init.js"></script>
+    <link rel="stylesheet" href="../../assets/jl-shell.css" />
+    <link rel="stylesheet" href="../../assets/cartoon.css" />
+    <link rel="stylesheet" href="../../assets/tool-page.css" />
+    <link rel="stylesheet" href="../../assets/daily.css" />
+  </head>
+  <body id="hub" class="jl-tool-page" style="--tint: #bddfff">
+    <main>
+      <div class="tool-title">
+        <svg aria-hidden="true" viewBox="0 0 200 145">
+          <use href="../../assets/friends.svg#transit" />
+        </svg>
+        <h1>Transit ETA</h1>
+      </div>
+      <div class="layout jl-two-column">
+        <section class="panel jl-controls">
+          <h2>Choose a trip</h2>
+          <label
+            >Operator<select id="op">
+              <option value="kmb">KMB / LWB</option>
+              <option value="ctb">Citybus</option>
+              <option value="gmb">Green minibus</option>
+              <option value="mtr">MTR</option>
+              <option value="lightRail">Light Rail</option>
+            </select></label
+          ><label>Route or station<input id="query" type="search" /></label
+          ><label>Route and direction<select id="route"></select></label
+          ><label>Stop<select id="stop"></select></label
+          ><label
+            >Walk (minutes)<input
+              id="walk"
+              type="number"
+              min="0"
+              max="180"
+              value="5"
+              required /></label
+          ><label>Preset name<input id="preset" maxlength="60" /></label
+          ><button id="check">Check ETA</button>
+          <button id="generate">Save trip</button>
+          <p id="status" role="status"></p>
+          <small>Local favorites. No red minibuses or trams.</small>
+        </section>
+        <section class="panel jl-canvas">
+          <h2>My trips</h2>
+          <button id="refresh">Refresh</button>
+          <div id="trips" aria-live="polite"></div>
+          <p>
+            <a href="https://github.com/hkbus/hk-bus-crawling"
+              >Route data from HK Bus Crawling. Live times from operators.</a
+            >
+          </p>
+        </section>
+      </div>
+    </main>
+    <script src="../../assets/i18n.js"></script>
+    <script src="../../assets/jl-shell.js"></script>
+    <script type="module" src="./app.js"></script>
+    <script defer src="../../assets/tool-function-search.js"></script>
+  </body>
+</html>
